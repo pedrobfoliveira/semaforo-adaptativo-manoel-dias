@@ -39,13 +39,13 @@ Todos os comandos são executados **dentro da pasta `pituba/`**:
 cd pituba
 ```
 
-| Passo | Comando | O que faz | Tempo aproximado |
-| --- | --- | --- | --- |
-| 1 | `python gerar_cenario.py` | Gera as rotas e os arquivos de cenário | segundos |
-| 2 | `python coletar_dados.py` | Simula 4 dias e salva as chegadas por minuto em `dados_chegadas.csv` | 15–30 min |
+| Passo | Comando | O que faz |
+| --- | --- | --- |
+| 1 | `python gerar_cenario.py` | Gera as rotas e os arquivos de cenário |
+| 2 | `python coletar_dados.py` | Simula 4 dias e salva as chegadas por minuto em `dados_chegadas.csv` |
 | 3 | `python treinar_modelo.py` | Treina o Random Forest e salva `modelo_chegadas.joblib` | 1–2 min |
-| 4 | `python controlador_pituba.py <política> <cenário>` | Roda uma simulação e imprime as métricas | 1–15 min |
-| 5 | `python experimentos.py` | Roda todas as combinações e salva `resultados/resumo.csv` | várias horas |
+| 4 | `python controlador_pituba.py <política> <cenário>` | Roda uma simulação e imprime as métricas |
+| 5 | `python experimentos.py` | Roda todas as combinações e salva `resultados/resumo.csv` |
 
 O passo 2 é opcional: o `dados_chegadas.csv` já está no repositório.
 
