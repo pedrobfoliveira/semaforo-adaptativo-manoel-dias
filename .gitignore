@@ -1,6 +1,7 @@
 # Gerados pelos scripts (podem ser recriados)
 pituba/rotas_*.rou.xml
 pituba/cenario_*.sumocfg
+pituba/arquivos para envio
 pituba/resultados/*.xml
 pituba/temp.net.xml
 pituba/pituba_dividida.net.xml
@@ -29,3 +30,5 @@ pituba/modelo_chegadas.joblib
 
 # Documentos de terceiros
 *.pdf
+
+pituba/modelo_5min.joblib
