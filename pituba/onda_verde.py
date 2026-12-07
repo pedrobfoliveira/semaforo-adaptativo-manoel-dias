@@ -22,8 +22,8 @@ shutil.copy(REDE, "pituba_backup.net.xml")       # backup antes de alterar
 arvore = ET.parse(REDE)
 for tl in arvore.getroot().iter("tlLogic"):
     if tl.get("id") in offsets:
-        # no SUMO, offset positivo = o programa "começa adiantado";
-        # para o verde começar DEPOIS, usamos o valor negativo
+        # no SUMO, offset positivo atrasa o início do programa
+        # (o sinal verde começa X segundos depois do primeiro semáforo)
         tl.set("offset", str(offsets[tl.get("id")]))
         arvore.write(REDE, encoding="UTF-8", xml_declaration=True)
 print("Offsets aplicados:", offsets)

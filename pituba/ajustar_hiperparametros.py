@@ -18,9 +18,10 @@ X = ["hora", "minuto", "avenida", "tls_id", "ult_5", "ult_15", "ult_60"]
 
 treino, teste = df[df.dia <= 3], df[df.dia == 4]
 
-grade = {"n_estimators": [200],
-         "max_depth": [4, 6, 8, 10, 12, 14, 16, 20, None],
-         "min_samples_leaf": [5]}
+grade = {"n_estimators": [100, 200, 300],
+         "max_depth": [8, 10, 12],
+         "min_samples_leaf": [1, 5, 10]}
+
 busca = GridSearchCV(RandomForestRegressor(random_state=42, n_jobs=-1), grade,
                      cv=TimeSeriesSplit(n_splits=3),
                      scoring="neg_mean_absolute_error", n_jobs=-1,
@@ -29,6 +30,8 @@ busca.fit(treino[X], treino.alvo)
 
 res = pd.DataFrame(busca.cv_results_)
 tabela = pd.DataFrame({
+    "arvores": res.param_n_estimators.astype(str),
+    "folha_min": res.param_min_samples_leaf.astype(str),
     "profundidade": res.param_max_depth.astype(str),
     "MAE_treino": (-res.mean_train_score).round(2),
     "MAE_validacao": (-res.mean_test_score).round(2)})
