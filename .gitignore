@@ -1,34 +1,31 @@
+
 # Gerados pelos scripts (podem ser recriados)
 pituba/rotas_*.rou.xml
 pituba/cenario_*.sumocfg
-pituba/arquivos para envio
 pituba/resultados/*.xml
 pituba/temp.net.xml
 pituba/pituba_dividida.net.xml
 pituba/faixa_onibus*.xml
 pituba/corte.edg.xml
-
+ 
 # Backups e testes antigos
 pituba/pituba_backup.net.xml
 pituba/pituba_antes_do_corte.net.xml
 pituba/resultados_30k/
 pituba/resultados/resumo_*.csv
 pituba/debug/
-
+ 
 # Dados brutos de terceiros (baixar pelas fontes do README)
-traffic.csv
 *INMET*.CSV
 *INMET*.csv
-
+ 
 # Python
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-
+ 
 # Modelo treinado (recriado pelo treinar_modelo.py)
 pituba/modelo_chegadas.joblib
-
+ 
 # Documentos de terceiros
 *.pdf
-
-pituba/modelo_5min.joblib
