@@ -18,6 +18,15 @@ Código do projeto da AV3 (SENAI CIMATEC): simulação de três cruzamentos da A
 
 O Colab não abre janelas, então a simulação roda sem interface gráfica. Para ver a simulação com o `sumo-gui`, rode localmente (abaixo).
 
+### Notebook 01 — dados do Kaggle
+
+1. Baixe o `traffic.csv` do [Traffic Prediction Dataset](https://www.kaggle.com/datasets/fedesoriano/traffic-prediction-dataset) (requer conta no Kaggle). O arquivo não está no repositório.
+2. Abra [`notebooks/01_aed_kaggle.ipynb`](notebooks/01_aed_kaggle.ipynb) no Colab.
+3. Na barra lateral do Colab (ícone de pasta), faça upload do `traffic.csv`.
+4. Rode as células **em ordem**.
+
+Localmente, deixe o `traffic.csv` na pasta `notebooks/` e rode no Jupyter.
+
 ---
 
 ## Como rodar localmente
@@ -39,13 +48,13 @@ Todos os comandos são executados **dentro da pasta `pituba/`**:
 cd pituba
 ```
 
-| Passo | Comando | O que faz |
-| --- | --- | --- |
-| 1 | `python gerar_cenario.py` | Gera as rotas e os arquivos de cenário |
-| 2 | `python coletar_dados.py` | Simula 4 dias e salva as chegadas por minuto em `dados_chegadas.csv` |
+| Passo | Comando | O que faz | Tempo aproximado |
+| --- | --- | --- | --- |
+| 1 | `python gerar_cenario.py` | Gera as rotas e os arquivos de cenário | segundos |
+| 2 | `python coletar_dados.py` | Simula 4 dias e salva as chegadas por minuto em `dados_chegadas.csv` | 15–30 min |
 | 3 | `python treinar_modelo.py` | Treina o Random Forest e salva `modelo_chegadas.joblib` | 1–2 min |
-| 4 | `python controlador_pituba.py <política> <cenário>` | Roda uma simulação e imprime as métricas |
-| 5 | `python experimentos.py` | Roda todas as combinações e salva `resultados/resumo.csv` |
+| 4 | `python controlador_pituba.py <política> <cenário>` | Roda uma simulação e imprime as métricas | 1–15 min |
+| 5 | `python experimentos.py` | Roda todas as combinações e salva `resultados/resumo.csv` | várias horas |
 
 O passo 2 é opcional: o `dados_chegadas.csv` já está no repositório.
 
@@ -77,6 +86,7 @@ Testa profundidades do Random Forest com validação cruzada temporal e mostra o
 
 | Arquivo | O que é |
 | --- | --- |
+| `01_aed_kaggle.ipynb` | Análise exploratória do dataset Kaggle e validação do Random Forest em dados reais (precisa do `traffic.csv`) |
 | `04_simulacao_controle.ipynb` | Roda a simulação, o treino e os experimentos no Colab |
 
 ### `pituba/` — rede e dados
@@ -114,7 +124,7 @@ Estes scripts foram usados para montar a rede e **não precisam ser rodados de n
 
 ### Arquivos gerados (não versionados)
 
-Recriados pelos scripts e ignorados pelo `.gitignore`: `rotas_*.rou.xml`, `cenario_*.sumocfg`, `modelo_chegadas.joblib` e `resultados/*.xml`.
+Recriados pelos scripts e ignorados pelo `.gitignore`: `rotas_*.rou.xml`, `cenario_*.sumocfg`, `modelo_chegadas.joblib` e `resultados/*.xml`. O `traffic.csv` do Kaggle também não é versionado: baixe-o pelo link acima.
 
 ---
 
@@ -136,4 +146,5 @@ Os arquivos de dados da pasta `pituba/` já estão prontos e são suficientes pa
 | `Could not access configuration 'cenario_....sumocfg'` | Rode `python gerar_cenario.py` antes |
 | `No such file: modelo_chegadas.joblib` | Rode `python treinar_modelo.py` antes da política `preditivo` |
 | `Warning: Teleporting vehicle ...` | Aviso do SUMO de veículo travado por mais de 5 min. Esperado no cenário `pico_chuva`, que satura |
+| `FileNotFoundError: traffic.csv` (notebook 01) | Faça upload do `traffic.csv` no Colab ou coloque-o na pasta `notebooks/` |
 | Os comandos não encontram os arquivos | Confira se o terminal está dentro da pasta `pituba/` |
